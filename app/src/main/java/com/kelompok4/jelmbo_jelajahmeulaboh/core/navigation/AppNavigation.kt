@@ -29,6 +29,8 @@ import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.splash.SplashScreen
 
 @Composable
 fun AppNavigation(
+    isDarkMode: Boolean,
+    onThemeToggle: () -> Unit,
     navController: NavHostController = rememberNavController()
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -73,7 +75,7 @@ fun AppNavigation(
         ) {
             composable("splash") {
                 SplashScreen(
-                    onNavigateToHome = {
+                    onSplashFinished = {
                         navController.navigate(BottomNavItem.Home.route) {
                             popUpTo("splash") {
                                 inclusive = true
@@ -86,6 +88,8 @@ fun AppNavigation(
             composable(BottomNavItem.Home.route) {
                 HomeScreen(
                     viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    isDarkMode = isDarkMode,
+                    onThemeToggle = onThemeToggle,
                     onNavigateToDetail = { destinationId ->
                         navController.navigate("detail/$destinationId")
                     }

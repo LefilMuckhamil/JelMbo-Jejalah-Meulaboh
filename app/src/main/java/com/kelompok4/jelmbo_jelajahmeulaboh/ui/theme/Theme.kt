@@ -8,36 +8,36 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = TealPrimary,
+    primary = TropicalTeal,
     onPrimary = Color.White,
-    primaryContainer = TealPrimaryDark,
+    primaryContainer = TropicalTealDark,
     onPrimaryContainer = TextPrimaryDark,
-    secondary = GoldSecondaryDark,
+    secondary = GoldAccent,
     onSecondary = Color.Black,
-    secondaryContainer = GoldSecondary,
+    secondaryContainer = GoldAccentDark,
     onSecondaryContainer = Color.Black,
     background = BackgroundDark,
     onBackground = TextPrimaryDark,
     surface = SurfaceDark,
     onSurface = TextPrimaryDark,
-    surfaceVariant = Color(0xFF1E383F),
+    surfaceVariant = Color(0xFF222C31),
     onSurfaceVariant = TextSecondaryDark
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = TealPrimary,
+    primary = TropicalTeal,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE0F2F1),
-    onPrimaryContainer = TealPrimaryDark,
-    secondary = GoldSecondary,
+    primaryContainer = TropicalTealLight,
+    onPrimaryContainer = TropicalTealDark,
+    secondary = GoldAccent,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFFFF8E1),
+    secondaryContainer = GoldAccentLight,
     onSecondaryContainer = Color(0xFF5D4037),
     background = BackgroundLight,
     onBackground = TextPrimaryLight,
     surface = SurfaceLight,
     onSurface = TextPrimaryLight,
-    surfaceVariant = Color(0xFFE8F1F0),
+    surfaceVariant = Color(0xFFE6F0F0),
     onSurfaceVariant = TextSecondaryLight
 )
 

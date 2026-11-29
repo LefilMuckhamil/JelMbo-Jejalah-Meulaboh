@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -31,46 +32,48 @@ fun FavoriteScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
     ) {
-        // Page Title & Subtitle
-        item {
-            Column {
-                Text(
-                    text = stringResource(id = R.string.favorite_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(id = R.string.favorite_subtitle),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+        Spacer(modifier = Modifier.height(16.dp))
 
-        // Favorites List or Empty State
+        Text(
+            text = stringResource(id = R.string.favorite_title),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(id = R.string.favorite_subtitle),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
         if (uiState.favoriteDestinations.isEmpty()) {
-            item {
-                EmptyState(
-                    title = stringResource(id = R.string.favorite_empty_title),
-                    description = stringResource(id = R.string.favorite_empty_desc),
-                    icon = Icons.Outlined.FavoriteBorder
-                )
-            }
+            EmptyState(
+                title = stringResource(id = R.string.favorite_empty_title),
+                description = stringResource(id = R.string.favorite_empty_desc),
+                icon = Icons.Outlined.FavoriteBorder
+            )
         } else {
-            items(uiState.favoriteDestinations, key = { it.id }) { destination ->
-                DestinationCard(
-                    destination = destination,
-                    isFavorite = true,
-                    onFavoriteClick = { viewModel.removeFavorite(destination.id) },
-                    onClick = { onNavigateToDetail(destination.id) }
-                )
+            LazyColumn(
+                contentPadding = PaddingValues(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxSize()
+            ) {
+                items(uiState.favoriteDestinations, key = { it.id }) { destination ->
+                    DestinationCard(
+                        destination = destination,
+                        isFavorite = true,
+                        onFavoriteClick = { viewModel.removeFavorite(destination.id) },
+                        onClick = { onNavigateToDetail(destination.id) }
+                    )
+                }
             }
         }
     }
