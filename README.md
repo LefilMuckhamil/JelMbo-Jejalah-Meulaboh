@@ -1,6 +1,6 @@
 # JelMbo (Jelajah Meulaboh)
 
-Aplikasi Android katalog wisata di Meulaboh, Kabupaten Aceh Barat. Dibuat menggunakan Kotlin dan Jetpack Compose untuk Proyek UAS Pemrograman Berbasis Mobile (FT-454) di Program Studi Teknologi Informasi, Universitas Teuku Umar. h
+Aplikasi Android katalog wisata di Meulaboh, Kabupaten Aceh Barat. Dibuat menggunakan Kotlin dan Jetpack Compose untuk Proyek UAS Pemrograman Berbasis Mobile (FT-454) di Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar. 
 
 ## Informasi Proyek
 - **Kelompok:** 04
