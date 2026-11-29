@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="150dp"
+    android:height="150dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Circle Outer Ring / Background -->
+    <path
+        android:fillColor="#087F83"
+        android:pathData="M60,10 C32.386,10 10,32.386 10,60 C10,87.614 32.386,110 60,110 C87.614,110 110,87.614 110,60 C110,32.386 87.614,10 60,10 Z" />
+
+    <!-- Inner Decorative Ring (Gold) -->
+    <path
+        android:strokeColor="#D6A83D"
+        android:strokeWidth="3"
+        android:pathData="M60,16 C35.7,16 16,35.7 16,60 C16,84.3 35.7,104 60,104 C84.3,104 104,84.3 104,60 C104,35.7 84.3,16 60,16 Z" />
+
+    <!-- Stylized Compass / Location Pin / Wave Motif -->
+    <!-- Location Pin Base (Gold Accent) -->
+    <path
+        android:fillColor="#D6A83D"
+        android:pathData="M60,30 C50.059,30 42,38.059 42,48 C42,61.5 60,82 60,82 C60,82 78,61.5 78,48 C78,38.059 69.941,30 60,30 Z" />
+
+    <!-- Inner Pin Circle (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,40 A8,8 0 1,0 60,56 A8,8 0 1,0 60,40 Z" />
+
+    <!-- Waves Motif (Coastal Meulaboh) at bottom of pin -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,84 C38,81 42,81 46,84 C50,87 54,87 58,84 C62,81 66,81 70,84 C74,87 78,87 82,84 L82,88 C78,91 74,91 70,88 C66,85 62,85 58,88 C54,91 50,91 46,88 C42,85 38,85 34,88 Z" />
+
+    <!-- Star / Compass Accent -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,22 L62,27 L67,27 L63,30 L64.5,35 L60,32 L55.5,35 L57,30 L53,27 L58,27 Z" />
+</vector>

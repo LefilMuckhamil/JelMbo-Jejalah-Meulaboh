@@ -1,5 +1,8 @@
 package com.kelompok4.jelmbo_jelajahmeulaboh.core.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -22,6 +25,7 @@ import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.favorite.FavoriteScreen
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.home.HomeScreen
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.plan.PlanScreen
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.settings.SettingsScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.splash.SplashScreen
 
 @Composable
 fun AppNavigation(
@@ -60,9 +64,25 @@ fun AppNavigation(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = BottomNavItem.Home.route,
-            modifier = Modifier.padding(innerPadding)
+            startDestination = "splash",
+            modifier = Modifier.padding(innerPadding),
+            enterTransition = { fadeIn(animationSpec = tween(350)) },
+            exitTransition = { fadeOut(animationSpec = tween(350)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(350)) },
+            popExitTransition = { fadeOut(animationSpec = tween(350)) }
         ) {
+            composable("splash") {
+                SplashScreen(
+                    onNavigateToHome = {
+                        navController.navigate(BottomNavItem.Home.route) {
+                            popUpTo("splash") {
+                                inclusive = true
+                            }
+                        }
+                    }
+                )
+            }
+
             composable(BottomNavItem.Home.route) {
                 HomeScreen(
                     viewModel = viewModel(factory = AppViewModelProvider.Factory),
