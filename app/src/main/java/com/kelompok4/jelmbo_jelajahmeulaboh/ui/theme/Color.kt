@@ -2,7 +2,6 @@ package com.kelompok4.jelmbo_jelajahmeulaboh.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Tropical Teal & Gold Color Palette
 val TropicalTeal = Color(0xFF087F83)
 val TropicalTealDark = Color(0xFF00565B)
 val TropicalTealLight = Color(0xFFE0F2F1)
