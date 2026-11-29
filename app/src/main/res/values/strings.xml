@@ -13,7 +13,7 @@
     <string name="nav_explore">Jelajahi</string>
     <string name="nav_favorite">Favorit</string>
     <string name="nav_plan">Rencana</string>
-    <string name="nav_settings">Pengaturan</string>
+    <string name="nav_settings">Setelan</string>
 
     <!-- Home Screen -->
     <string name="home_greeting">Halo, Traveler! 👋</string>

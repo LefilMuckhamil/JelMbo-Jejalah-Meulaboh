@@ -43,6 +43,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -67,6 +69,7 @@ fun HomeScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val haptic = LocalHapticFeedback.current
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -109,7 +112,12 @@ fun HomeScreen(
                     color = MaterialTheme.colorScheme.primaryContainer,
                     modifier = Modifier.clip(CircleShape)
                 ) {
-                    IconButton(onClick = onThemeToggle) {
+                    IconButton(
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onThemeToggle()
+                        }
+                    ) {
                         Icon(
                             imageVector = if (isDarkMode) Icons.Default.LightMode else Icons.Default.DarkMode,
                             contentDescription = "Toggle Theme",
@@ -281,6 +289,7 @@ fun HomeScreen(
                         icon = Icons.Default.Landscape,
                         isSelected = uiState.selectedCategory == "Wisata Alam",
                         onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             val newCat = if (uiState.selectedCategory == "Wisata Alam") "Semua" else "Wisata Alam"
                             viewModel.onCategorySelect(newCat)
                         }
@@ -290,6 +299,7 @@ fun HomeScreen(
                         icon = Icons.Default.Castle,
                         isSelected = uiState.selectedCategory == "Situs Sejarah",
                         onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             val newCat = if (uiState.selectedCategory == "Situs Sejarah") "Semua" else "Situs Sejarah"
                             viewModel.onCategorySelect(newCat)
                         }
@@ -299,6 +309,7 @@ fun HomeScreen(
                         icon = Icons.Default.Restaurant,
                         isSelected = uiState.selectedCategory == "Kuliner Khas",
                         onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                             val newCat = if (uiState.selectedCategory == "Kuliner Khas") "Semua" else "Kuliner Khas"
                             viewModel.onCategorySelect(newCat)
                         }
@@ -332,7 +343,10 @@ fun HomeScreen(
                     DestinationCard(
                         destination = destination,
                         isFavorite = uiState.favoriteDestinationIds.contains(destination.id),
-                        onFavoriteClick = { viewModel.toggleFavorite(destination.id) },
+                        onFavoriteClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.toggleFavorite(destination.id)
+                        },
                         onClick = { onNavigateToDetail(destination.id) }
                     )
                 }
