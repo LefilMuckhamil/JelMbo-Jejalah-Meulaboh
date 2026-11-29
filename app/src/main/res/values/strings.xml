@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- General App -->
+    <string name="app_name">JelMbo</string>
+    <string name="app_full_name">JelMbo - Jelajah Meulaboh</string>
+    <string name="app_subtitle">Pemandu Wisata Digital Meulaboh</string>
+    <string name="app_description">JelMbo (Jelajah Meulaboh) adalah aplikasi pemandu wisata digital untuk mengeksplorasi destinasi wisata alam, situs sejarah, dan kuliner khas Meulaboh, Kabupaten Aceh Barat.</string>
+    <string name="app_version">Versi 1.0.0</string>
+
+    <!-- Navigation Bar Menu Titles -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_explore">Jelajahi</string>
+    <string name="nav_favorite">Favorit</string>
+    <string name="nav_plan">Rencana</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Home Screen -->
+    <string name="home_greeting">Selamat Datang di Meulaboh 👋</string>
+    <string name="home_sub_greeting">Temukan keindahan dan budaya Aceh Barat</string>
+    <string name="home_search_placeholder">Cari destinasi atau tempat menarik...</string>
+    <string name="home_popular_section">Rekomendasi Populer</string>
+    <string name="home_categories_section">Kategori Wisata</string>
+    <string name="home_all_destinations_section">Semua Destinasi</string>
+
+    <!-- Explore Screen -->
+    <string name="explore_title">Jelajahi Meulaboh</string>
+    <string name="explore_subtitle">Katalog lengkap destinasi &amp; kuliner</string>
+    <string name="explore_empty_title">Destinasi Tidak Ditemukan</string>
+    <string name="explore_empty_desc">Coba gunakan kata kunci lain atau pilih kategori yang berbeda.</string>
+
+    <!-- Favorite Screen -->
+    <string name="favorite_title">Destinasi Favorit</string>
+    <string name="favorite_subtitle">Destinasi impian yang Anda simpan</string>
+    <string name="favorite_empty_title">Belum Ada Favorit</string>
+    <string name="favorite_empty_desc">Tandai destinasi menarik dengan ikon hati untuk menyimpannya di sini.</string>
+    <string name="favorite_added">Ditambahkan ke favorit</string>
+    <string name="favorite_removed">Dihapus dari favorit</string>
+
+    <!-- Visit Plan Screen -->
+    <string name="plan_title">Rencana Kunjungan</string>
+    <string name="plan_subtitle">Atur jadwal dan agenda perjalanan Anda</string>
+    <string name="plan_add_new">Tambah Rencana</string>
+    <string name="plan_empty_title">Belum Ada Rencana</string>
+    <string name="plan_empty_desc">Buat agenda kunjungan wisata Anda dengan menekan tombol tambah.</string>
+    <string name="plan_dialog_add_title">Buat Rencana Kunjungan</string>
+    <string name="plan_dialog_edit_title">Ubah Rencana Kunjungan</string>
+    <string name="plan_select_destination">Pilih Destinasi</string>
+    <string name="plan_visit_date_label">Tanggal Kunjungan</string>
+    <string name="plan_notes_label">Catatan Kunjungan</string>
+    <string name="plan_date_placeholder">Contoh: 25 Desember 2025</string>
+    <string name="plan_notes_placeholder">Contoh: Berangkat pagi bersama keluarga</string>
+    <string name="plan_error_empty">Semua bidang input wajib diisi!</string>
+    <string name="plan_delete_confirm_title">Hapus Rencana Kunjungan?</string>
+    <string name="plan_delete_confirm_desc">Apakah Anda yakin ingin menghapus rencana kunjungan ini?</string>
+    <string name="btn_save">Simpan</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="btn_edit">Ubah</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme_section">Tampilan &amp; Tema</string>
+    <string name="settings_dark_mode">Dark Mode (Mode Gelap)</string>
+    <string name="settings_dark_mode_desc">Gunakan tema gelap yang nyaman untuk mata</string>
+    <string name="settings_info_section">Tentang Aplikasi</string>
+    <string name="settings_about_app">JelMbo (Jelajah Meulaboh)</string>
+    <string name="settings_developer_info">Dikembangkan oleh Kelompok 4 - Pemasaran Digital &amp; Pemandu Wisata Aceh Barat</string>
+
+    <!-- Detail Screen -->
+    <string name="detail_title">Detail Destinasi</string>
+    <string name="detail_category">Kategori</string>
+    <string name="detail_address">Alamat Lengkap</string>
+    <string name="detail_opening_hours">Jam Operasional</string>
+    <string name="detail_description">Deskripsi</string>
+    <string name="detail_btn_maps">Buka di Google Maps</string>
+    <string name="detail_btn_share">Bagikan Destinasi</string>
+    <string name="detail_btn_add_plan">Tambah ke Rencana</string>
+    <string name="detail_share_subject">Destinasi Wisata Meulaboh: %1$s</string>
+    <string name="detail_share_text">Yuk kunjungi %1$s di Meulaboh, Aceh Barat! Alamat: %2$s. Lihat selengkapnya di aplikasi JelMbo.</string>
+
+    <!-- Categories -->
+    <string name="category_all">Semua</string>
+    <string name="category_nature">Wisata Alam</string>
+    <string name="category_history">Situs Sejarah</string>
+    <string name="category_culinary">Kuliner Khas</string>
+</resources>

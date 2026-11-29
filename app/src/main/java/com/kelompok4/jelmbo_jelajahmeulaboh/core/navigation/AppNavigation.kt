@@ -1,0 +1,121 @@
+package com.kelompok4.jelmbo_jelajahmeulaboh.core.navigation
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.AppViewModelProvider
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.AppBottomBar
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.BottomNavItem
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.detail.DetailScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.explore.ExploreScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.favorite.FavoriteScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.home.HomeScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.plan.PlanScreen
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.settings.SettingsScreen
+
+@Composable
+fun AppNavigation(
+    navController: NavHostController = rememberNavController()
+) {
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+
+    val bottomBarRoutes = listOf(
+        BottomNavItem.Home.route,
+        BottomNavItem.Explore.route,
+        BottomNavItem.Favorite.route,
+        BottomNavItem.Plan.route,
+        BottomNavItem.Settings.route
+    )
+
+    val showBottomBar = currentRoute in bottomBarRoutes
+
+    Scaffold(
+        bottomBar = {
+            if (showBottomBar) {
+                AppBottomBar(
+                    currentRoute = currentRoute,
+                    onNavigateToRoute = { route ->
+                        navController.navigate(route) {
+                            popUpTo(BottomNavItem.Home.route) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
+            }
+        }
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = BottomNavItem.Home.route,
+            modifier = Modifier.padding(innerPadding)
+        ) {
+            composable(BottomNavItem.Home.route) {
+                HomeScreen(
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    onNavigateToDetail = { destinationId ->
+                        navController.navigate("detail/$destinationId")
+                    }
+                )
+            }
+
+            composable(BottomNavItem.Explore.route) {
+                ExploreScreen(
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    onNavigateToDetail = { destinationId ->
+                        navController.navigate("detail/$destinationId")
+                    }
+                )
+            }
+
+            composable(BottomNavItem.Favorite.route) {
+                FavoriteScreen(
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    onNavigateToDetail = { destinationId ->
+                        navController.navigate("detail/$destinationId")
+                    }
+                )
+            }
+
+            composable(BottomNavItem.Plan.route) {
+                PlanScreen(
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    onNavigateToDetail = { destinationId ->
+                        navController.navigate("detail/$destinationId")
+                    }
+                )
+            }
+
+            composable(BottomNavItem.Settings.route) {
+                SettingsScreen(
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory)
+                )
+            }
+
+            composable(
+                route = "detail/{destinationId}",
+                arguments = listOf(navArgument("destinationId") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val destinationId = backStackEntry.arguments?.getString("destinationId") ?: ""
+                DetailScreen(
+                    destinationId = destinationId,
+                    viewModel = viewModel(factory = AppViewModelProvider.Factory),
+                    onBackClick = { navController.navigateUp() }
+                )
+            }
+        }
+    }
+}
