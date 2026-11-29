@@ -1,39 +1,100 @@
-# JelMbo (Jelajah Meulaboh)
+# JelMbo (Jelajah Meulaboh) 🌴🌊
 
-Aplikasi Android katalog wisata di Meulaboh, Kabupaten Aceh Barat. Dibuat menggunakan Kotlin dan Jetpack Compose untuk Proyek UAS Pemrograman Berbasis Mobile (FT-454) di Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar. 
+> Aplikasi Pemandu Wisata Digital untuk Mengeksplorasi Keindahan Alam, Situs Sejarah, dan Kuliner Khas Meulaboh, Kabupaten Aceh Barat.
 
-## Informasi Proyek
-- **Kelompok:** 04
-- **Mata Kuliah:** Pemrograman Berbasis Mobile (FT-454)
-- **Dosen Pengampu:** Rivansyah Suhendra, S.Kom., M.T
-- **Tahun:** 2026
+---
 
-## Anggota Kelompok 04
-1. T. Tandi Pratama
-2. Lefil Muckhamil
-3. Mutia Wati
-4. Nazla Chairunisa
-5. Natijah Illiyin Nasution
+## 📌 Tentang Proyek
+**JelMbo** adalah aplikasi Android multi-layar yang dibangun sebagai Proyek Tugas Akhir Ujian Akhir Semester (UAS) mata kuliah **Pemrograman Berbasis Mobile**, Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar (2026).
 
-## Fitur Aplikasi
-- **Daftar Wisata:** Menampilkan katalog destinasi wisata di Aceh Barat lengkap dengan pencarian dan filter kategori.
-- **Detail Lokasi:** Informasi deskripsi tempat, jam buka, dan tombol tandai favorit.
-- **Kelola Data (CRUD):** Menambah, mengubah, dan menghapus data tempat wisata yang tersimpan di penyimpanan lokal (Room).
-- **Navigasi Peta:** Membuka titik lokasi wisata langsung di Google Maps.
-- **Pengaturan Tema:** Mendukung Mode Terang dan Mode Gelap.
+Aplikasi ini dirancang dengan pendekatan *Offline-First* menggunakan **Jetpack Compose** dan **Material Design 3**, menyajikan informasi pariwisata lokal Meulaboh secara interaktif, cepat, dan nyaman diakses.
 
-## Teknologi
-- **Bahasa:** Kotlin
-- **UI:** Jetpack Compose & Material Design 3
-- **Arsitektur:** MVVM (ViewModel & StateFlow)
-- **Database:** Room (SQLite)
-- **Preferensi:** Preferences DataStore
-- **Minimum SDK:** Android 8.0 (API 26)
+---
 
-## Cara Menjalankan
-1. Clone repositori ini atau buka foldernya menggunakan Android Studio.
-2. Tunggu proses Gradle Sync hingga selesai.
-3. Jalankan aplikasi di Emulator atau perangkat Android (minimal Android 8.0).
+## ✨ Fitur Utama
+1. **Splash Screen**: Layar pembuka dengan animasi *fade-in* dan *scale* yang elegan serta tagline informatif.
+2. **5 Menu Navigasi Utama (`AppBottomBar`)**:
+   - 🏠 **Beranda (`HomeScreen`)**: Sapaan hangat (*"Halo, Traveler! 👋"*), pencarian cepat, *Featured Highlight Banner* (Pantai Lhok Bubon), ikon kategori bulat interaktif, dan daftar destinasi populer.
+   - 🧭 **Jelajahi (`ExploreScreen`)**: Katalog lengkap destinasi wisata dalam tata letak **Grid 2 Kolom (`LazyVerticalGrid`)** dengan filter kategori (*Semua*, *Wisata Alam*, *Situs Sejarah*, *Kuliner Khas*).
+   - ❤️ **Favorit (`FavoriteScreen`)**: Menyimpan destinasi impian pengguna secara lokal dengan pencegahan duplikasi data.
+   - 📅 **Rencana Kunjungan (`PlanScreen`)**: Fitur CRUD lengkap (*Create, Read, Update, Delete*) untuk mengatur jadwal perjalanan, tanggal kunjungan, dan catatan agenda wisata.
+   - ⚙️ **Pengaturan (`SettingsScreen`)**: Toggle *Light / Dark Mode* yang tersimpan secara permanen melalui **Preferences DataStore**, serta informasi aplikasi dan pengembang.
+3. **Detail Destinasi (`DetailScreen`)**:
+   - Foto *full-bleed* dengan tombol melingkar mengambang (Kembali, Favorit, Bagikan).
+   - Kartu info jam operasional & jarak/koordinat.
+   - Tombol integrasi **Google Maps (Implicit Intent)**.
+   - Tombol **Bagikan (Share Intent)**.
+   - Tombol CTA *"Simpan ke Rencana"* untuk langsung membuat agenda kunjungan.
 
-## Tautan
-- **Video Presentasi:** *
+---
+
+## 🛠️ Teknologi & Arsitektur
+- **Bahasa Pemrograman**: Kotlin (100%)
+- **UI Toolkit**: Jetpack Compose & Material Design 3
+- **Arsitektur**: MVVM (*Model-View-ViewModel*) dengan *Repository Pattern*
+- **State Management**: Kotlin Coroutines & `StateFlow` (`collectAsStateWithLifecycle`)
+- **Penyimpanan Lokal**: 
+  - **Room Database** (untuk tabel `favorites` & `visit_plans`) via KSP.
+  - **Preferences DataStore** (untuk preferensi tema *Light/Dark Mode*).
+- **Navigasi**: Navigation Compose dengan argumen dinamis (`destinationId`).
+
+---
+
+## 📂 Struktur Proyek
+```text
+com.kelompok4.jelmbo_jelajahmeulaboh/
+├── MainActivity.kt
+├── JelMboApplication.kt
+├── core/
+│   └── navigation/
+│       └── AppNavigation.kt
+├── data/
+│   ├── local/
+│   │   ├── AppDatabase.kt
+│   │   ├── DestinationCatalog.kt
+│   │   ├── FavoriteEntity.kt
+│   │   ├── FavoriteDao.kt
+│   │   ├── VisitPlanEntity.kt
+│   │   └── VisitPlanDao.kt
+│   ├── preferences/
+│   │   └── ThemePreferences.kt
+│   └── repository/
+│       ├── DestinationRepository.kt
+│       ├── FavoriteRepository.kt
+│       └── PlanRepository.kt
+├── domain/
+│   └── model/
+│       └── Destination.kt
+├── di/
+│   └── AppContainer.kt
+└── ui/
+    ├── AppViewModelProvider.kt
+    ├── components/
+    │   ├── AppBottomBar.kt
+    │   ├── DestinationCard.kt
+    │   ├── EmptyState.kt
+    │   └── PlanDialog.kt
+    ├── screens/
+    │   ├── splash/
+    │   ├── home/
+    │   ├── explore/
+    │   ├── favorite/
+    │   ├── plan/
+    │   ├── settings/
+    │   └── detail/
+    └── theme/
+        ├── Color.kt
+        ├── Theme.kt
+        └── Type.kt
+```
+
+---
+
+## 👥 Tim Pengembang (Kelompok 04)
+- **T. Tandi Pratama**
+- **Lefil Muckhamil**
+- **Mutia Wati**
+- **Nazla Chairunisa**
+- **Natijah Illiyin Nasution**
+
+*Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar*
