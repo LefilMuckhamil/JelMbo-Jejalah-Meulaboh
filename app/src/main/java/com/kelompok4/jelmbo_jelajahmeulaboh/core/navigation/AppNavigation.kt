@@ -1,5 +1,7 @@
 package com.kelompok4.jelmbo_jelajahmeulaboh.core.navigation
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -48,7 +50,11 @@ fun AppNavigation(
 
     Scaffold(
         bottomBar = {
-            if (showBottomBar) {
+            AnimatedVisibility(
+                visible = showBottomBar,
+                enter = fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing)),
+                exit = fadeOut(animationSpec = tween(300, easing = FastOutSlowInEasing))
+            ) {
                 AppBottomBar(
                     currentRoute = currentRoute,
                     onNavigateToRoute = { route ->
@@ -68,12 +74,15 @@ fun AppNavigation(
             navController = navController,
             startDestination = "splash",
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { fadeIn(animationSpec = tween(120)) },
-            exitTransition = { fadeOut(animationSpec = tween(120)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(120)) },
-            popExitTransition = { fadeOut(animationSpec = tween(120)) }
+            enterTransition = { fadeIn(animationSpec = tween(180, easing = FastOutSlowInEasing)) },
+            exitTransition = { fadeOut(animationSpec = tween(180, easing = FastOutSlowInEasing)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(180, easing = FastOutSlowInEasing)) },
+            popExitTransition = { fadeOut(animationSpec = tween(180, easing = FastOutSlowInEasing)) }
         ) {
-            composable("splash") {
+            composable(
+                route = "splash",
+                exitTransition = { fadeOut(animationSpec = tween(300, easing = FastOutSlowInEasing)) }
+            ) {
                 SplashScreen(
                     onSplashFinished = {
                         navController.navigate(BottomNavItem.Home.route) {
@@ -85,7 +94,10 @@ fun AppNavigation(
                 )
             }
 
-            composable(BottomNavItem.Home.route) {
+            composable(
+                route = BottomNavItem.Home.route,
+                enterTransition = { fadeIn(animationSpec = tween(300, easing = FastOutSlowInEasing)) }
+            ) {
                 HomeScreen(
                     viewModel = viewModel(factory = AppViewModelProvider.Factory),
                     isDarkMode = isDarkMode,

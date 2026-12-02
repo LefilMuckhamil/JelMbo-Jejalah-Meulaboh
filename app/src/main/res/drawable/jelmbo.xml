@@ -1,39 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="150dp"
-    android:height="150dp"
+    android:width="160dp"
+    android:height="160dp"
     android:viewportWidth="120"
     android:viewportHeight="120">
 
-    <!-- Circle Outer Ring / Background -->
+    <!-- Outer Circular Shield (Tropical Teal) -->
     <path
         android:fillColor="#087F83"
-        android:pathData="M60,10 C32.386,10 10,32.386 10,60 C10,87.614 32.386,110 60,110 C87.614,110 110,87.614 110,60 C110,32.386 87.614,10 60,10 Z" />
+        android:pathData="M60,6 C30.177,6 6,30.177 6,60 C6,89.823 30.177,114 60,114 C89.823,114 114,89.823 114,60 C114,30.177 89.823,6 60,6 Z" />
 
-    <!-- Inner Decorative Ring (Gold) -->
+    <!-- Inner Metallic Gold Ring Accent -->
     <path
-        android:strokeColor="#D6A83D"
-        android:strokeWidth="3"
-        android:pathData="M60,16 C35.7,16 16,35.7 16,60 C16,84.3 35.7,104 60,104 C84.3,104 104,84.3 104,60 C104,35.7 84.3,16 60,16 Z" />
+        android:strokeColor="#F5A623"
+        android:strokeWidth="3.5"
+        android:pathData="M60,12 C33.49,12 12,33.49 12,60 C12,86.51 33.49,108 60,108 C86.51,108 108,86.51 108,60 C108,33.49 86.51,12 60,12 Z" />
 
-    <!-- Stylized Compass / Location Pin / Wave Motif -->
-    <!-- Location Pin Base (Gold Accent) -->
+    <!-- Subtle Radiant Glow Background Circle -->
     <path
-        android:fillColor="#D6A83D"
-        android:pathData="M60,30 C50.059,30 42,38.059 42,48 C42,61.5 60,82 60,82 C60,82 78,61.5 78,48 C78,38.059 69.941,30 60,30 Z" />
+        android:fillColor="#124B4E"
+        android:pathData="M60,18 C36.804,18 18,36.804 18,60 C18,83.196 36.804,102 60,102 C83.196,102 102,83.196 102,60 C102,36.804 83.196,18 60,18 Z" />
 
-    <!-- Inner Pin Circle (White) -->
+    <!-- Mountain / Coastal Hill Silhouette -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M60,40 A8,8 0 1,0 60,56 A8,8 0 1,0 60,40 Z" />
+        android:fillColor="#00565B"
+        android:pathData="M24,78 L44,52 L62,70 L80,48 L100,78 Z" />
 
-    <!-- Waves Motif (Coastal Meulaboh) at bottom of pin -->
+    <!-- Coastal Ocean Wave Layers (Crisp White & Light Teal) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M34,84 C38,81 42,81 46,84 C50,87 54,87 58,84 C62,81 66,81 70,84 C74,87 78,87 82,84 L82,88 C78,91 74,91 70,88 C66,85 62,85 58,88 C54,91 50,91 46,88 C42,85 38,85 34,88 Z" />
+        android:fillColor="#5AD5D9"
+        android:pathData="M18,74 C30,68 42,80 54,74 C66,68 78,80 90,74 C96,71 100,73 102,76 L102,96 C102,96 84,102 60,102 C36,102 18,96 18,96 Z" />
 
-    <!-- Star / Compass Accent -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M60,22 L62,27 L67,27 L63,30 L64.5,35 L60,32 L55.5,35 L57,30 L53,27 L58,27 Z" />
+        android:pathData="M18,82 C30,76 42,88 54,82 C66,76 78,88 90,82 C96,79 100,81 102,84 L102,96 C102,96 84,102 60,102 C36,102 18,96 18,96 Z" />
+
+    <!-- Majestic Lighthouse / Monument Symbol (Gold Accent & White) -->
+    <!-- Lighthouse Base -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M52,68 L68,68 L66,36 L54,36 Z" />
+
+    <!-- Lighthouse White Stripes & Details -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M53.5,44 L66.5,44 L66,36 L54,36 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.8,56 L67.2,56 L66.8,50 L53.2,50 Z" />
+
+    <!-- Light Beacon Top Dome -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,36 C54,32.686 56.686,30 60,30 C63.314,30 66,32.686 66,36 Z" />
+
+    <!-- Beacon Light Beams (Gold Radiance) -->
+    <path
+        android:fillColor="#F5A623"
+        android:pathData="M60,26 L60,18 M46,26 L38,20 M74,26 L82,20"
+        android:strokeColor="#F5A623"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round" />
+
+    <!-- Compass North Star at Peak -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M60,16 L62,21 L67,21 L63,24 L64.5,29 L60,26 L55.5,29 L57,24 L53,21 L58,21 Z" />
 </vector>

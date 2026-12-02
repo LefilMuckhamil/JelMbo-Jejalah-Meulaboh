@@ -46,8 +46,11 @@ class ExploreViewModel(
         )
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = ExploreUiState()
+        started = SharingStarted.Eagerly,
+        initialValue = ExploreUiState(
+            categories = destinationRepository.getCategories(),
+            destinations = destinationRepository.getAllDestinations()
+        )
     )
 
     fun onSearchQueryChange(query: String) {

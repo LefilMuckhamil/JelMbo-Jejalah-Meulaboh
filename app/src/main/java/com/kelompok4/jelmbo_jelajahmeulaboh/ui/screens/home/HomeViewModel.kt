@@ -8,7 +8,6 @@ import com.kelompok4.jelmbo_jelajahmeulaboh.domain.model.Destination
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -51,8 +50,12 @@ class HomeViewModel(
         )
     }.stateIn(
         scope = viewModelScope,
-        started = SharingStarted.WhileSubscribed(5000),
-        initialValue = HomeUiState()
+        started = SharingStarted.Eagerly,
+        initialValue = HomeUiState(
+            categories = destinationRepository.getCategories(),
+            popularDestinations = destinationRepository.getAllDestinations().take(3),
+            filteredDestinations = destinationRepository.getAllDestinations()
+        )
     )
 
     fun onSearchQueryChange(query: String) {
