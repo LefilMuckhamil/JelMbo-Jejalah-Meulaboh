@@ -2,6 +2,7 @@ package com.kelompok4.jelmbo_jelajahmeulaboh.ui.screens.plan
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -29,7 +30,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -62,49 +62,38 @@ fun PlanScreen(
     var planToEdit by remember { mutableStateOf<PlanItem?>(null) }
     var planToDelete by remember { mutableStateOf<PlanItem?>(null) }
 
-    Scaffold(
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = { showAddDialog = true },
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(id = R.string.plan_add_new)
-                )
-            }
-        },
-        modifier = modifier
-    ) { innerPadding ->
-        LazyColumn(
+    Box(
+        modifier = modifier.fillMaxSize()
+    ) {
+        Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(16.dp)
         ) {
-            // Title & Subtitle
-            item {
-                Column(modifier = Modifier.padding(top = 4.dp)) {
-                    Text(
-                        text = stringResource(id = R.string.plan_title),
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(id = R.string.plan_subtitle),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-            }
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Plan List or Empty State
+            Text(
+                text = stringResource(id = R.string.plan_title),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(id = R.string.plan_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
             if (uiState.plans.isEmpty()) {
-                item {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
                     EmptyState(
                         title = stringResource(id = R.string.plan_empty_title),
                         description = stringResource(id = R.string.plan_empty_desc),
@@ -112,19 +101,42 @@ fun PlanScreen(
                     )
                 }
             } else {
-                items(uiState.plans, key = { it.entity.id }) { planItem ->
-                    PlanCard(
-                        planItem = planItem,
-                        onCardClick = {
-                            planItem.destination?.let { dest ->
-                                onNavigateToDetail(dest.id)
-                            }
-                        },
-                        onEditClick = { planToEdit = planItem },
-                        onDeleteClick = { planToDelete = planItem }
-                    )
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = 90.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) {
+                    items(uiState.plans, key = { it.entity.id }) { planItem ->
+                        PlanCard(
+                            planItem = planItem,
+                            onCardClick = {
+                                planItem.destination?.let { dest ->
+                                    onNavigateToDetail(dest.id)
+                                }
+                            },
+                            onEditClick = { planToEdit = planItem },
+                            onDeleteClick = { planToDelete = planItem }
+                        )
+                    }
                 }
             }
+        }
+
+        // Floating Action Button aligned at bottom end
+        FloatingActionButton(
+            onClick = { showAddDialog = true },
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(24.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Add,
+                contentDescription = stringResource(id = R.string.plan_add_new)
+            )
         }
     }
 
