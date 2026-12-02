@@ -68,10 +68,10 @@ fun AppNavigation(
             navController = navController,
             startDestination = "splash",
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { fadeIn(animationSpec = tween(350)) },
-            exitTransition = { fadeOut(animationSpec = tween(350)) },
-            popEnterTransition = { fadeIn(animationSpec = tween(350)) },
-            popExitTransition = { fadeOut(animationSpec = tween(350)) }
+            enterTransition = { fadeIn(animationSpec = tween(120)) },
+            exitTransition = { fadeOut(animationSpec = tween(120)) },
+            popEnterTransition = { fadeIn(animationSpec = tween(120)) },
+            popExitTransition = { fadeOut(animationSpec = tween(120)) }
         ) {
             composable("splash") {
                 SplashScreen(

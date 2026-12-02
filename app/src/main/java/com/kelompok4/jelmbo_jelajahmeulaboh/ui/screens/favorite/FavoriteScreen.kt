@@ -35,9 +35,8 @@ fun FavoriteScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp)
+            .padding(16.dp)
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
 
         Text(
             text = stringResource(id = R.string.favorite_title),

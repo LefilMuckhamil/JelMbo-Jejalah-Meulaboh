@@ -86,7 +86,7 @@ fun PlanScreen(
         ) {
             // Title & Subtitle
             item {
-                Column {
+                Column(modifier = Modifier.padding(top = 4.dp)) {
                     Text(
                         text = stringResource(id = R.string.plan_title),
                         style = MaterialTheme.typography.headlineMedium,

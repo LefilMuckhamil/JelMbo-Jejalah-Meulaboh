@@ -365,15 +365,15 @@ fun CategoryCircleItem(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
-            .padding(8.dp)
+            .padding(horizontal = 8.dp, vertical = 6.dp)
     ) {
         Surface(
             shape = CircleShape,
             color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primaryContainer,
             shadowElevation = if (isSelected) 4.dp else 0.dp,
-            modifier = Modifier.size(60.dp)
+            modifier = Modifier.size(64.dp)
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -383,7 +383,7 @@ fun CategoryCircleItem(
                     imageVector = icon,
                     contentDescription = title,
                     tint = if (isSelected) Color.White else MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(28.dp)
+                    modifier = Modifier.size(30.dp)
                 )
             }
         }
@@ -392,7 +392,9 @@ fun CategoryCircleItem(
             text = title,
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground
+            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
