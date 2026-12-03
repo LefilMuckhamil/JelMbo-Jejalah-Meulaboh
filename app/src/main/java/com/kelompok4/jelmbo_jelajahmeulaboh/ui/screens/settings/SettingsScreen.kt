@@ -315,7 +315,7 @@ fun SettingsScreen(
                     }
                 }
 
-                // B. Tentang JelMbo
+                // B. Tentang JelMbo (Jelajah Meulaboh)
                 "about" -> {
                     Column(
                         modifier = Modifier
