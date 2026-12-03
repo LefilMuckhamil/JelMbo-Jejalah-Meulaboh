@@ -38,7 +38,7 @@ class HomeViewModel(
         val all = destinationRepository.getAllDestinations()
         val filtered = destinationRepository.searchDestinations(query, category)
         val categories = destinationRepository.getCategories()
-        val popular = all.take(3)
+        val popular = all.take(5)
 
         HomeUiState(
             searchQuery = query,
@@ -53,7 +53,7 @@ class HomeViewModel(
         started = SharingStarted.Eagerly,
         initialValue = HomeUiState(
             categories = destinationRepository.getCategories(),
-            popularDestinations = destinationRepository.getAllDestinations().take(3),
+            popularDestinations = destinationRepository.getAllDestinations().take(5),
             filteredDestinations = destinationRepository.getAllDestinations()
         )
     )
