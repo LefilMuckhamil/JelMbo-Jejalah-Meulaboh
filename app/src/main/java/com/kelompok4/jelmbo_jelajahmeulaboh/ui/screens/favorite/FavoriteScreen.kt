@@ -10,15 +10,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -34,6 +41,26 @@ fun FavoriteScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    var selectedCategoryFilter by remember { mutableStateOf("Semua") }
+
+    val allFavorites = uiState.favoriteDestinations
+
+    val countAll = allFavorites.size
+    val countAlam = allFavorites.count { it.category == "Wisata Alam" }
+    val countSejarah = allFavorites.count { it.category == "Situs Sejarah" }
+    val countKuliner = allFavorites.count { it.category == "Kuliner Khas" }
+
+    val categoriesWithCount = listOf(
+        "Semua" to countAll,
+        "Wisata Alam" to countAlam,
+        "Situs Sejarah" to countSejarah,
+        "Kuliner Khas" to countKuliner
+    )
+
+    val filteredFavorites = allFavorites.filter { dest ->
+        selectedCategoryFilter == "Semua" || dest.category.equals(selectedCategoryFilter, ignoreCase = true)
+    }
 
     Column(
         modifier = modifier
@@ -57,7 +84,32 @@ fun FavoriteScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        if (uiState.favoriteDestinations.isEmpty()) {
+        // Category Filter Chips Row with Item Counts
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(categoriesWithCount) { (categoryName, count) ->
+                val selected = selectedCategoryFilter == categoryName
+                FilterChip(
+                    selected = selected,
+                    onClick = { selectedCategoryFilter = categoryName },
+                    label = {
+                        Text(
+                            text = "$categoryName ($count)",
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = Color.White
+                    )
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        if (filteredFavorites.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -78,7 +130,7 @@ fun FavoriteScreen(
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-                items(uiState.favoriteDestinations, key = { it.id }) { destination ->
+                items(filteredFavorites, key = { it.id }) { destination ->
                     DestinationCard(
                         destination = destination,
                         isFavorite = true,
