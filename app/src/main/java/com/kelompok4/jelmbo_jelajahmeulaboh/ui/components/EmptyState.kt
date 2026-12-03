@@ -53,7 +53,7 @@ fun EmptyState(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        //add komentar
+        //add komentar dan ini buat warna textnya
 
         Text(
             text = description,
