@@ -83,3 +83,7 @@ com.kelompok4.jelmbo_jelajahmeulaboh/
         ├── Color.kt
         ├── Theme.kt
         └── Type.kt
+
+
+Dari Kelompok 4
+
