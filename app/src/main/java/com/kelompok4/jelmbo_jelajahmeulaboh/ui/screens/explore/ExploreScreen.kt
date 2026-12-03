@@ -71,29 +71,19 @@ fun ExploreScreen(
     )
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp)
+        modifier = modifier.fillMaxSize()
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Title & Subtitle
-        Text(
-            text = stringResource(id = R.string.explore_title),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(id = R.string.explore_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.JelMboScreenHeader(
+            title = "Jelajahi",
+            subtitle = "Katalog lengkap destinasi & kuliner Aceh Barat"
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Search Bar
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp)
+        ) {
+            // Search Bar
         OutlinedTextField(
             value = uiState.searchQuery,
             onValueChange = viewModel::onSearchQueryChange,
@@ -259,4 +249,5 @@ fun ExploreScreen(
             }
         }
     }
+}
 }

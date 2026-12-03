@@ -27,12 +27,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kelompok4.jelmbo_jelajahmeulaboh.R
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.DestinationCard
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.EmptyState
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.JelMboScreenHeader
 
 @Composable
 fun FavoriteScreen(
@@ -63,80 +63,72 @@ fun FavoriteScreen(
     }
 
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(16.dp)
+        modifier = modifier.fillMaxSize()
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(
-            text = stringResource(id = R.string.favorite_title),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Spacer(modifier = Modifier.height(4.dp))
-        Text(
-            text = stringResource(id = R.string.favorite_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+        JelMboScreenHeader(
+            title = "Favorit",
+            subtitle = "Destinasi impian yang Anda simpan"
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Category Filter Chips Row with Item Counts
-        LazyRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp)
         ) {
-            items(categoriesWithCount) { (categoryName, count) ->
-                val selected = selectedCategoryFilter == categoryName
-                FilterChip(
-                    selected = selected,
-                    onClick = { selectedCategoryFilter = categoryName },
-                    label = {
-                        Text(
-                            text = "$categoryName ($count)",
-                            style = MaterialTheme.typography.labelMedium
+            // Category Filter Chips Row with Item Counts
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(categoriesWithCount) { (categoryName, count) ->
+                    val selected = selectedCategoryFilter == categoryName
+                    FilterChip(
+                        selected = selected,
+                        onClick = { selectedCategoryFilter = categoryName },
+                        label = {
+                            Text(
+                                text = "$categoryName ($count)",
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primary,
+                            selectedLabelColor = Color.White
                         )
-                    },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedLabelColor = Color.White
                     )
-                )
+                }
             }
-        }
 
-        Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-        if (filteredFavorites.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                contentAlignment = Alignment.Center
-            ) {
-                EmptyState(
-                    title = stringResource(id = R.string.favorite_empty_title),
-                    description = stringResource(id = R.string.favorite_empty_desc),
-                    icon = Icons.Outlined.FavoriteBorder
-                )
-            }
-        } else {
-            LazyColumn(
-                contentPadding = PaddingValues(bottom = 96.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                items(filteredFavorites, key = { it.id }) { destination ->
-                    DestinationCard(
-                        destination = destination,
-                        isFavorite = true,
-                        onFavoriteClick = { viewModel.removeFavorite(destination.id) },
-                        onClick = { onNavigateToDetail(destination.id) }
+            if (filteredFavorites.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    EmptyState(
+                        title = stringResource(id = R.string.favorite_empty_title),
+                        description = stringResource(id = R.string.favorite_empty_desc),
+                        icon = Icons.Outlined.FavoriteBorder
                     )
+                }
+            } else {
+                LazyColumn(
+                    contentPadding = PaddingValues(bottom = 96.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) {
+                    items(filteredFavorites, key = { it.id }) { destination ->
+                        DestinationCard(
+                            destination = destination,
+                            isFavorite = true,
+                            onFavoriteClick = { viewModel.removeFavorite(destination.id) },
+                            onClick = { onNavigateToDetail(destination.id) }
+                        )
+                    }
                 }
             }
         }

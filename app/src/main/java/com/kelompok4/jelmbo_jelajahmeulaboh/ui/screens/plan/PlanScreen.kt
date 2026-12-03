@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kelompok4.jelmbo_jelajahmeulaboh.R
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.EmptyState
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.JelMboScreenHeader
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.PlanDialog
 
 @Composable
@@ -72,59 +73,51 @@ fun PlanScreen(
         modifier = modifier.fillMaxSize()
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp)
+            modifier = Modifier.fillMaxSize()
         ) {
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = stringResource(id = R.string.plan_title),
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = stringResource(id = R.string.plan_subtitle),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            JelMboScreenHeader(
+                title = "Rencana",
+                subtitle = "Atur jadwal dan agenda perjalanan Anda"
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            if (uiState.plans.isEmpty()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    contentAlignment = Alignment.Center
-                ) {
-                    EmptyState(
-                        title = stringResource(id = R.string.plan_empty_title),
-                        description = stringResource(id = R.string.plan_empty_desc),
-                        icon = Icons.Default.Event
-                    )
-                }
-            } else {
-                LazyColumn(
-                    contentPadding = PaddingValues(bottom = 96.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                ) {
-                    items(uiState.plans, key = { it.entity.id }) { planItem ->
-                        PlanCard(
-                            planItem = planItem,
-                            onCardClick = {
-                                planItem.destination?.let { dest ->
-                                    onNavigateToDetail(dest.id)
-                                }
-                            },
-                            onEditClick = { planToEdit = planItem },
-                            onDeleteClick = { planToDelete = planItem }
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp)
+            ) {
+                if (uiState.plans.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        EmptyState(
+                            title = stringResource(id = R.string.plan_empty_title),
+                            description = stringResource(id = R.string.plan_empty_desc),
+                            icon = Icons.Default.Event
                         )
+                    }
+                } else {
+                    LazyColumn(
+                        contentPadding = PaddingValues(bottom = 96.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                    ) {
+                        items(uiState.plans, key = { it.entity.id }) { planItem ->
+                            PlanCard(
+                                planItem = planItem,
+                                onCardClick = {
+                                    planItem.destination?.let { dest ->
+                                        onNavigateToDetail(dest.id)
+                                    }
+                                },
+                                onEditClick = { planToEdit = planItem },
+                                onDeleteClick = { planToDelete = planItem }
+                            )
+                        }
                     }
                 }
             }
