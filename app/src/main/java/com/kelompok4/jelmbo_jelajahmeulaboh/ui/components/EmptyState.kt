@@ -53,6 +53,8 @@ fun EmptyState(
 
         Spacer(modifier = Modifier.height(8.dp))
 
+        //add komentar
+
         Text(
             text = description,
             style = MaterialTheme.typography.bodyMedium,
