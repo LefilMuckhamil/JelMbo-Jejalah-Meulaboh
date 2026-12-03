@@ -124,7 +124,7 @@ fun SplashScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.padding(32.dp)
         ) {
-            // Logo Container with Pulsing Aura Ring
+            // Logo with pulsing area
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(160.dp)
