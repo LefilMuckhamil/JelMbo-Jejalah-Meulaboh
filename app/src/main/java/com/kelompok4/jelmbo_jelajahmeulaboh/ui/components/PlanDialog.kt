@@ -3,12 +3,10 @@ package com.kelompok4.jelmbo_jelajahmeulaboh.ui.components
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +35,8 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -50,6 +50,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -66,6 +68,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.kelompok4.jelmbo_jelajahmeulaboh.R
 import com.kelompok4.jelmbo_jelajahmeulaboh.domain.model.Destination
+import java.util.Calendar
+import java.util.TimeZone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -94,6 +98,9 @@ fun PlanDialog(
     var isPickerExpanded by remember { mutableStateOf(false) }
     var pickerSearchQuery by remember { mutableStateOf("") }
     var pickerCategoryFilter by remember { mutableStateOf("Semua") }
+
+    // Date Picker State
+    var showDatePickerDialog by remember { mutableStateOf(false) }
 
     val categories = listOf("Semua", "Wisata Alam", "Situs Sejarah", "Kuliner Khas")
     val selectedDestination = availableDestinations.find { it.id == selectedDestinationId }
@@ -347,7 +354,7 @@ fun PlanDialog(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Field 2: Visit Date Input
+            // Field 2: Visit Date Input with Material 3 Date Picker Modal
             Text(
                 text = stringResource(id = R.string.plan_visit_date_label),
                 style = MaterialTheme.typography.labelMedium,
@@ -356,30 +363,38 @@ fun PlanDialog(
             )
             Spacer(modifier = Modifier.height(6.dp))
 
-            OutlinedTextField(
-                value = visitDate,
-                onValueChange = {
-                    visitDate = it
-                    errorMessageResId = null
-                },
-                placeholder = { Text(stringResource(id = R.string.plan_date_placeholder)) },
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Default.Event,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                },
-                singleLine = true,
-                shape = RoundedCornerShape(12.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surface,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
-                ),
-                modifier = Modifier.fillMaxWidth()
-            )
+            Box(modifier = Modifier.fillMaxWidth()) {
+                OutlinedTextField(
+                    value = visitDate,
+                    onValueChange = { },
+                    readOnly = true,
+                    placeholder = { Text(stringResource(id = R.string.plan_date_placeholder)) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Event,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.surface,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f),
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                // Transparent Clickable Overlay to Open Date Picker Modal
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { showDatePickerDialog = true }
+                )
+            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -465,4 +480,50 @@ fun PlanDialog(
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
+
+    // Material 3 Date Picker Modal Dialog
+    if (showDatePickerDialog) {
+        val datePickerState = rememberDatePickerState()
+        DatePickerDialog(
+            onDismissRequest = { showDatePickerDialog = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        val selectedMillis = datePickerState.selectedDateMillis
+                        if (selectedMillis != null) {
+                            visitDate = formatMillisToDateString(selectedMillis)
+                            errorMessageResId = null
+                        }
+                        showDatePickerDialog = false
+                    }
+                ) {
+                    Text(
+                        text = stringResource(id = R.string.btn_save),
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePickerDialog = false }) {
+                    Text(stringResource(id = R.string.btn_cancel))
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
+}
+
+private fun formatMillisToDateString(millis: Long): String {
+    val calendar = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+        timeInMillis = millis
+    }
+    val day = calendar.get(Calendar.DAY_OF_MONTH)
+    val monthNames = arrayOf(
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+    )
+    val month = monthNames[calendar.get(Calendar.MONTH)]
+    val year = calendar.get(Calendar.YEAR)
+    return "$day $month $year"
 }
