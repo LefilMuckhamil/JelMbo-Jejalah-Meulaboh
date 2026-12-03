@@ -29,16 +29,23 @@ class HomeViewModel(
     private val _searchQuery = MutableStateFlow("")
     private val _selectedCategory = MutableStateFlow("Semua")
 
+    private fun getDiversePopularDestinations(): List<Destination> {
+        val all = destinationRepository.getAllDestinations()
+        val alam = all.filter { it.category == "Wisata Alam" }.take(2)
+        val sejarah = all.filter { it.category == "Situs Sejarah" }.take(2)
+        val kuliner = all.filter { it.category == "Kuliner Khas" }.take(2)
+        return listOf(alam, sejarah, kuliner).flatten()
+    }
+
     val uiState: StateFlow<HomeUiState> = combine(
         _searchQuery,
         _selectedCategory,
         favoriteRepository.getAllFavorites()
     ) { query, category, favorites ->
         val favoriteIds = favorites.map { it.destinationId }.toSet()
-        val all = destinationRepository.getAllDestinations()
         val filtered = destinationRepository.searchDestinations(query, category)
         val categories = destinationRepository.getCategories()
-        val popular = all.take(5)
+        val popular = getDiversePopularDestinations()
 
         HomeUiState(
             searchQuery = query,
@@ -53,7 +60,7 @@ class HomeViewModel(
         started = SharingStarted.Eagerly,
         initialValue = HomeUiState(
             categories = destinationRepository.getCategories(),
-            popularDestinations = destinationRepository.getAllDestinations().take(5),
+            popularDestinations = getDiversePopularDestinations(),
             filteredDestinations = destinationRepository.getAllDestinations()
         )
     )

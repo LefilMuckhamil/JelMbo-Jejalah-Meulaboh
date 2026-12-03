@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,9 +21,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowForward
 import androidx.compose.material.icons.filled.Castle
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Restaurant
@@ -43,18 +44,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kelompok4.jelmbo_jelajahmeulaboh.R
 import com.kelompok4.jelmbo_jelajahmeulaboh.ui.components.DestinationCard
@@ -66,6 +65,7 @@ fun HomeScreen(
     isDarkMode: Boolean,
     onThemeToggle: () -> Unit,
     onNavigateToDetail: (String) -> Unit,
+    onNavigateToExplore: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -73,7 +73,7 @@ fun HomeScreen(
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 16.dp, bottom = 96.dp),
+        contentPadding = PaddingValues(top = 16.dp, bottom = 110.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Top Header Row with Logo & Quick Dark Mode Switch
@@ -173,7 +173,7 @@ fun HomeScreen(
             }
         }
 
-        // Featured Highlight Banner Card (Pantai Lhok Bubon)
+        // Featured Highlight Banner Card (Modern Tropical Teal Gradient)
         if (uiState.searchQuery.isBlank() && uiState.selectedCategory == "Semua") {
             item {
                 val featuredDest = uiState.popularDestinations.firstOrNull()
@@ -185,29 +185,29 @@ fun HomeScreen(
                             elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(190.dp)
+                                .height(180.dp)
                         ) {
-                            Box(modifier = Modifier.fillMaxSize()) {
-                                Image(
-                                    painter = painterResource(id = featuredDest.imageResId),
-                                    contentDescription = featuredDest.name,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-
-                                // Dark Gradient Overlay
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .background(
-                                            Brush.verticalGradient(
-                                                colors = listOf(
-                                                    Color.Transparent,
-                                                    Color.Black.copy(alpha = 0.8f)
-                                                ),
-                                                startY = 60f
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.linearGradient(
+                                            colors = listOf(
+                                                Color(0xFF087F83),
+                                                Color(0xFF044447)
                                             )
                                         )
+                                    )
+                            ) {
+                                // Transparent Decorative Compass/Beach Motif on Right
+                                Icon(
+                                    imageVector = Icons.Default.Explore,
+                                    contentDescription = null,
+                                    tint = Color.White.copy(alpha = 0.14f),
+                                    modifier = Modifier
+                                        .size(160.dp)
+                                        .align(Alignment.CenterEnd)
+                                        .offset(x = 24.dp)
                                 )
 
                                 Column(
@@ -250,8 +250,8 @@ fun HomeScreen(
                                         onClick = { onNavigateToDetail(featuredDest.id) },
                                         shape = RoundedCornerShape(20.dp),
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = MaterialTheme.colorScheme.primary,
-                                            contentColor = Color.White
+                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                                         ),
                                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
                                         modifier = Modifier.height(32.dp)
@@ -318,13 +318,27 @@ fun HomeScreen(
             }
         }
 
-        // Popular Destinations Section Title
+        // Popular Destinations Section Header + "Lihat Semua" Button
         item {
-            Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
                     text = stringResource(id = R.string.home_popular_section),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    text = "Lihat Semua →",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.clickable { onNavigateToExplore() }
                 )
             }
         }

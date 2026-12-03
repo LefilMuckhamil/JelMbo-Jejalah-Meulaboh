@@ -20,8 +20,12 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Castle
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Landscape
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material3.CardDefaults
@@ -33,6 +37,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,6 +62,13 @@ fun ExploreScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val categoriesWithCount = listOf(
+        "Semua" to 45,
+        "Wisata Alam" to 15,
+        "Situs Sejarah" to 15,
+        "Kuliner Khas" to 15
+    )
 
     Column(
         modifier = modifier
@@ -106,19 +118,24 @@ fun ExploreScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Filter Chips
+        // Filter Chips with Counts
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(uiState.categories) { category ->
-                val selected = uiState.selectedCategory == category
+            items(categoriesWithCount) { (categoryName, count) ->
+                val selected = uiState.selectedCategory == categoryName
                 FilterChip(
                     selected = selected,
-                    onClick = { viewModel.onCategorySelect(category) },
-                    label = { Text(category) },
+                    onClick = { viewModel.onCategorySelect(categoryName) },
+                    label = {
+                        Text(
+                            text = "$categoryName ($count)",
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    },
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = MaterialTheme.colorScheme.primary,
-                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                        selectedLabelColor = Color.White
                     )
                 )
             }
@@ -135,34 +152,61 @@ fun ExploreScreen(
         } else {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
-                contentPadding = PaddingValues(bottom = 96.dp),
+                contentPadding = PaddingValues(bottom = 100.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(uiState.destinations, key = { it.id }) { destination ->
                     val isFavorite = uiState.favoriteDestinationIds.contains(destination.id)
+                    val categoryIcon = when (destination.category) {
+                        "Wisata Alam" -> Icons.Default.Landscape
+                        "Situs Sejarah" -> Icons.Default.Castle
+                        "Kuliner Khas" -> Icons.Default.Restaurant
+                        else -> Icons.Default.Place
+                    }
+
                     ElevatedCard(
                         onClick = { onNavigateToDetail(destination.id) },
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.elevatedCardColors(
                             containerColor = MaterialTheme.colorScheme.surface
                         ),
-                        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 4.dp),
+                        elevation = CardDefaults.elevatedCardElevation(defaultElevation = 3.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column {
+                            // Thumbnail Box (120.dp)
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(115.dp)
+                                    .height(120.dp)
                             ) {
-                                Image(
-                                    painter = painterResource(id = destination.imageResId),
-                                    contentDescription = destination.name,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.fillMaxSize()
-                                )
+                                if (destination.imageResId != 0 && destination.imageResId != R.drawable.ic_launcher_background) {
+                                    Image(
+                                        painter = painterResource(id = destination.imageResId),
+                                        contentDescription = destination.name,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize()
+                                    )
+                                } else {
+                                    Surface(
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                        modifier = Modifier.fillMaxSize()
+                                    ) {
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier.fillMaxSize()
+                                        ) {
+                                            Icon(
+                                                imageVector = categoryIcon,
+                                                contentDescription = destination.category,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(44.dp)
+                                            )
+                                        }
+                                    }
+                                }
 
                                 IconButton(
                                     onClick = { viewModel.toggleFavorite(destination.id) },
@@ -173,23 +217,24 @@ fun ExploreScreen(
                                     Icon(
                                         imageVector = if (isFavorite) Icons.Default.Favorite else Icons.Outlined.FavoriteBorder,
                                         contentDescription = "Favorit",
-                                        tint = if (isFavorite) Color.Red else Color.White
+                                        tint = if (isFavorite) Color.Red else MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
 
                             Column(
-                                modifier = Modifier.padding(10.dp)
+                                modifier = Modifier.padding(12.dp)
                             ) {
                                 Text(
                                     text = destination.name,
-                                    style = MaterialTheme.typography.titleSmall,
+                                    style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
+                                    minLines = 2,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis
                                 )
 
-                                Spacer(modifier = Modifier.height(2.dp))
+                                Spacer(modifier = Modifier.height(4.dp))
 
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(
@@ -198,9 +243,9 @@ fun ExploreScreen(
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(14.dp)
                                     )
-                                    Spacer(modifier = Modifier.width(2.dp))
+                                    Spacer(modifier = Modifier.width(3.dp))
                                     Text(
-                                        text = destination.category,
+                                        text = destination.location,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,

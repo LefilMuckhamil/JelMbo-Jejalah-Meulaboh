@@ -104,6 +104,15 @@ fun AppNavigation(
                     onThemeToggle = onThemeToggle,
                     onNavigateToDetail = { destinationId ->
                         navController.navigate("detail/$destinationId")
+                    },
+                    onNavigateToExplore = {
+                        navController.navigate(BottomNavItem.Explore.route) {
+                            popUpTo(BottomNavItem.Home.route) {
+                                saveState = true
+                            }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }
