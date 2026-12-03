@@ -43,13 +43,14 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kelompok4.jelmbo_jelajahmeulaboh.R
-import com.kelompok4.jelmbo_jelajahmeulaboh.ui.theme.GoldAccent
-import com.kelompok4.jelmbo_jelajahmeulaboh.ui.theme.TropicalTeal
+import com.kelompok4.jelmbo_jelajahmeulaboh.ui.theme.RubikFontFamily
 import kotlinx.coroutines.delay
 
 @Composable
@@ -173,8 +174,9 @@ fun SplashScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = stringResource(id = R.string.app_name),
-                        fontSize = 38.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontFamily = RubikFontFamily,
+                        fontSize = 42.sp,
+                        fontWeight = FontWeight.Black,
                         letterSpacing = (-0.5).sp,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -187,6 +189,7 @@ fun SplashScreen(
                     ) {
                         Text(
                             text = stringResource(id = R.string.app_subtitle),
+                            fontFamily = RubikFontFamily,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSecondaryContainer,
