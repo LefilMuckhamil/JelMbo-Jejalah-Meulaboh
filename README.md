@@ -1,46 +1,43 @@
-# JelMbo (Jelajah Meulaboh) 🌴🌊
+# JelMbo (Jelajah Meulaboh)
 
-> Aplikasi Pemandu Wisata Digital untuk Mengeksplorasi Keindahan Alam, Situs Sejarah, dan Kuliner Khas Meulaboh, Kabupaten Aceh Barat.
+Aplikasi panduan wisata digital berbasis Android untuk mengeksplorasi destinasi alam, situs sejarah, dan kuliner lokal di Meulaboh, Kabupaten Aceh Barat.
 
----
+## Tentang Proyek
 
-## 📌 Tentang Proyek
-**JelMbo** adalah aplikasi Android multi-layar yang dibangun sebagai Proyek Tugas Akhir Ujian Akhir Semester (UAS) mata kuliah **Pemrograman Berbasis Mobile**, Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar (2026).
+**JelMbo** dikembangkan sebagai Proyek Tugas Akhir Ujian Akhir Semester (UAS) pada mata kuliah **Pemrograman Berbasis Mobile**, Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar (2026).
 
-Aplikasi ini dirancang dengan pendekatan *Offline-First* menggunakan **Jetpack Compose** dan **Material Design 3**, menyajikan informasi pariwisata lokal Meulaboh secara interaktif, cepat, dan nyaman diakses.
+Aplikasi ini dirancang dengan arsitektur *Offline-First* menggunakan **Jetpack Compose** dan **Material Design 3**, memastikan seluruh katalog destinasi serta fitur manajemen perjalanan dapat diakses dengan responsif tanpa bergantung pada koneksi internet.
 
----
+## Fitur Utama
 
-## ✨ Fitur Utama
-1. **Splash Screen**: Layar pembuka dengan animasi *fade-in* dan *scale* yang elegan serta tagline informatif.
-2. **5 Menu Navigasi Utama (`AppBottomBar`)**:
-   - 🏠 **Beranda (`HomeScreen`)**: Sapaan hangat (*"Halo, Traveler! 👋"*), pencarian cepat, *Featured Highlight Banner* (Pantai Lhok Bubon), ikon kategori bulat interaktif, dan daftar destinasi populer.
-   - 🧭 **Jelajahi (`ExploreScreen`)**: Katalog lengkap destinasi wisata dalam tata letak **Grid 2 Kolom (`LazyVerticalGrid`)** dengan filter kategori (*Semua*, *Wisata Alam*, *Situs Sejarah*, *Kuliner Khas*).
-   - ❤️ **Favorit (`FavoriteScreen`)**: Menyimpan destinasi impian pengguna secara lokal dengan pencegahan duplikasi data.
-   - 📅 **Rencana Kunjungan (`PlanScreen`)**: Fitur CRUD lengkap (*Create, Read, Update, Delete*) untuk mengatur jadwal perjalanan, tanggal kunjungan, dan catatan agenda wisata.
-   - ⚙️ **Pengaturan (`SettingsScreen`)**: Toggle *Light / Dark Mode* yang tersimpan secara permanen melalui **Preferences DataStore**, serta informasi aplikasi dan pengembang.
-3. **Detail Destinasi (`DetailScreen`)**:
-   - Foto *full-bleed* dengan tombol melingkar mengambang (Kembali, Favorit, Bagikan).
-   - Kartu info jam operasional & jarak/koordinat.
-   - Tombol integrasi **Google Maps (Implicit Intent)**.
-   - Tombol **Bagikan (Share Intent)**.
-   - Tombol CTA *"Simpan ke Rencana"* untuk langsung membuat agenda kunjungan.
+* **Layar Pembuka (Splash Screen)**
+  Transisi pembuka dengan animasi *fade-in* dan *scale* yang halus menuju halaman utama.
+* **Navigasi Lima Menu Utama (`AppBottomBar`)**
+  * **Beranda (`HomeScreen`)**: Pencarian cepat destinasi, sorotan tempat pilihan (*Featured Highlight*), pintasan kategori, dan rekomendasi populer.
+  * **Jelajahi (`ExploreScreen`)**: Katalog destinasi dalam tata letak *grid* dua kolom (`LazyVerticalGrid`) yang dilengkapi filter kategori (*Semua*, *Wisata Alam*, *Situs Sejarah*, dan *Kuliner Khas*).
+  * **Favorit (`FavoriteScreen`)**: Penyimpanan daftar destinasi pilihan pengguna secara lokal dengan validasi pencegahan duplikasi data.
+  * **Rencana Kunjungan (`PlanScreen`)**: Manajemen agenda perjalanan dengan operasi CRUD lengkap (*Create, Read, Update, Delete*) untuk mengatur tanggal kunjungan dan catatan pribadi.
+  * **Pengaturan (`SettingsScreen`)**: Pengaturan tema *Light / Dark Mode* yang tersimpan secara persisten, beserta informasi aplikasi dan tim pengembang.
+* **Halaman Detail Destinasi (`DetailScreen`)**
+  * Tampilan visual penuh (*full-bleed*) dengan tombol navigasi mengambang (Kembali, Favorit, dan Bagikan).
+  * Informasi ringkas mengenai jam operasional serta titik koordinat lokasi.
+  * Integrasi navigasi langsung ke **Google Maps** melalui *Implicit Intent*.
+  * Fitur berbagi informasi destinasi ke aplikasi eksternal melalui *Share Intent*.
+  * Aksi cepat untuk menambahkan destinasi langsung ke dalam daftar Rencana Kunjungan.
 
----
+## Teknologi dan Arsitektur
 
-## 🛠️ Teknologi & Arsitektur
-- **Bahasa Pemrograman**: Kotlin (100%)
-- **UI Toolkit**: Jetpack Compose & Material Design 3
-- **Arsitektur**: MVVM (*Model-View-ViewModel*) dengan *Repository Pattern*
-- **State Management**: Kotlin Coroutines & `StateFlow` (`collectAsStateWithLifecycle`)
-- **Penyimpanan Lokal**: 
-  - **Room Database** (untuk tabel `favorites` & `visit_plans`) via KSP.
-  - **Preferences DataStore** (untuk preferensi tema *Light/Dark Mode*).
-- **Navigasi**: Navigation Compose dengan argumen dinamis (`destinationId`).
+* **Bahasa Pemrograman**: Kotlin
+* **Antarmuka (UI)**: Jetpack Compose, Material Design 3, dan tipografi kustom (Plus Jakarta Sans)
+* **Pola Arsitektur**: MVVM (*Model-View-ViewModel*) dengan *Repository Pattern* dan *Manual Dependency Injection* (`AppContainer`)
+* **Manajemen State & Asinkron**: Kotlin Coroutines dan `StateFlow` (`collectAsStateWithLifecycle`)
+* **Penyimpanan Lokal**:
+  * **Room Database** (dengan KSP) untuk pengelolaan tabel `favorites` dan `visit_plans`.
+  * **Preferences DataStore** untuk menyimpan preferensi tema aplikasi secara permanen.
+* **Navigasi**: Jetpack Navigation Compose dengan *type-safe* argumen dinamis (`destinationId`).
 
----
+## Struktur Direktori
 
-## 📂 Struktur Proyek
 ```text
 com.kelompok4.jelmbo_jelajahmeulaboh/
 ├── MainActivity.kt
@@ -86,15 +83,7 @@ com.kelompok4.jelmbo_jelajahmeulaboh/
         ├── Color.kt
         ├── Theme.kt
         └── Type.kt
-```
 
----
 
-## 👥 Tim Pengembang (Kelompok 04)
-- **T. Tandi Pratama**
-- **Lefil Muckhamil**
-- **Mutia Wati**
-- **Nazla Chairunisa**
-- **Natijah Illiyin Nasution**
+Dari Kelompok 4
 
-*Program Studi Teknologi Informasi, Fakultas Teknik, Universitas Teuku Umar*
