@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -43,8 +42,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -111,9 +108,9 @@ fun SplashScreen(
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        MaterialTheme.colorScheme.background,
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f),
-                        MaterialTheme.colorScheme.background
+                        Color(0xFF087F83),
+                        Color(0xFF044447),
+                        Color(0xFF022B2D)
                     )
                 )
             ),
@@ -127,24 +124,24 @@ fun SplashScreen(
             // Logo with pulsing area
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(160.dp)
+                modifier = Modifier.size(170.dp)
             ) {
-                // Outer Pulsing Glow Circle
+                // Outer Pulsing Glow Circle (Gold accent)
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = pulseAlpha),
+                    color = Color(0xFFD99316).copy(alpha = pulseAlpha),
                     modifier = Modifier
                         .fillMaxSize()
                         .scale(pulseScale)
                 ) {}
 
-                // Inner Glow Background
+                // Inner Dark Background for Transparent Logo
                 Surface(
                     shape = CircleShape,
-                    color = MaterialTheme.colorScheme.surface,
-                    shadowElevation = 12.dp,
+                    color = Color(0xFF0F1617),
+                    shadowElevation = 16.dp,
                     modifier = Modifier
-                        .size(130.dp)
+                        .size(140.dp)
                         .scale(logoScale)
                         .alpha(logoAlpha)
                 ) {
@@ -153,9 +150,9 @@ fun SplashScreen(
                         modifier = Modifier.fillMaxSize()
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.jelmbo),
+                            painter = painterResource(id = R.drawable.ic_splash_logo),
                             contentDescription = stringResource(id = R.string.app_name),
-                            modifier = Modifier.size(110.dp)
+                            modifier = Modifier.size(115.dp)
                         )
                     }
                 }
@@ -178,21 +175,21 @@ fun SplashScreen(
                         fontSize = 42.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = (-0.5).sp,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Color.White
                     )
 
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Surface(
                         shape = RoundedCornerShape(20.dp),
-                        color = MaterialTheme.colorScheme.secondaryContainer
+                        color = Color(0xFFD99316)
                     ) {
                         Text(
                             text = stringResource(id = R.string.app_subtitle),
                             fontFamily = RubikFontFamily,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = Color.Black,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
                         )
                     }
@@ -202,7 +199,7 @@ fun SplashScreen(
                     Text(
                         text = stringResource(id = R.string.splash_tagline),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.85f),
                         textAlign = TextAlign.Center
                     )
 
@@ -258,19 +255,19 @@ fun AnimatedWaveLoadingDots() {
             modifier = Modifier
                 .size(10.dp)
                 .scale(dot1Scale)
-                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .background(Color(0xFF5AD5D9), CircleShape)
         )
         Box(
             modifier = Modifier
                 .size(10.dp)
                 .scale(dot2Scale)
-                .background(MaterialTheme.colorScheme.secondary, CircleShape)
+                .background(Color(0xFFD99316), CircleShape)
         )
         Box(
             modifier = Modifier
                 .size(10.dp)
                 .scale(dot3Scale)
-                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .background(Color(0xFF5AD5D9), CircleShape)
         )
     }
 }

@@ -335,7 +335,7 @@ fun SettingsScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Image(
-                                    painter = painterResource(id = R.drawable.jelmbo),
+                                    painter = painterResource(id = R.drawable.ic_splash_logo),
                                     contentDescription = null,
                                     modifier = Modifier.size(54.dp)
                                 )
