@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -48,6 +47,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -173,10 +173,11 @@ fun HomeScreen(
             }
         }
 
-        // Featured Highlight Banner Card (Modern Tropical Teal Gradient)
+        // Featured Highlight Banner Card (Masjid Agung Baitul Makmur Meulaboh)
         if (uiState.searchQuery.isBlank() && uiState.selectedCategory == "Semua") {
             item {
-                val featuredDest = uiState.popularDestinations.firstOrNull()
+                val featuredDest = uiState.popularDestinations.find { it.id == "masjid_agung_baitul_makmur" }
+                    ?: uiState.popularDestinations.firstOrNull()
                 if (featuredDest != null) {
                     Box(modifier = Modifier.padding(horizontal = 16.dp)) {
                         ElevatedCard(
@@ -185,29 +186,29 @@ fun HomeScreen(
                             elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(180.dp)
+                                .height(190.dp)
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        Brush.linearGradient(
-                                            colors = listOf(
-                                                Color(0xFF087F83),
-                                                Color(0xFF044447)
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                Image(
+                                    painter = painterResource(id = featuredDest.imageResId),
+                                    contentDescription = featuredDest.name,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize()
+                                )
+
+                                // Dark Gradient Overlay
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(
+                                            Brush.verticalGradient(
+                                                colors = listOf(
+                                                    Color.Transparent,
+                                                    Color.Black.copy(alpha = 0.85f)
+                                                ),
+                                                startY = 50f
                                             )
                                         )
-                                    )
-                            ) {
-                                // Transparent Decorative Compass/Beach Motif on Right
-                                Icon(
-                                    imageVector = Icons.Default.Explore,
-                                    contentDescription = null,
-                                    tint = Color.White.copy(alpha = 0.14f),
-                                    modifier = Modifier
-                                        .size(160.dp)
-                                        .align(Alignment.CenterEnd)
-                                        .offset(x = 24.dp)
                                 )
 
                                 Column(
@@ -239,7 +240,7 @@ fun HomeScreen(
                                     Text(
                                         text = featuredDest.description,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = Color.White.copy(alpha = 0.85f),
+                                        color = Color.White.copy(alpha = 0.9f),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -250,8 +251,8 @@ fun HomeScreen(
                                         onClick = { onNavigateToDetail(featuredDest.id) },
                                         shape = RoundedCornerShape(20.dp),
                                         colors = ButtonDefaults.buttonColors(
-                                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                                            containerColor = MaterialTheme.colorScheme.primary,
+                                            contentColor = Color.White
                                         ),
                                         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp),
                                         modifier = Modifier.height(32.dp)
