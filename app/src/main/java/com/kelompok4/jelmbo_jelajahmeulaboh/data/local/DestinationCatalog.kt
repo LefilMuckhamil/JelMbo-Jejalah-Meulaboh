@@ -5,7 +5,7 @@ import com.kelompok4.jelmbo_jelajahmeulaboh.domain.model.Destination
 
 object DestinationCatalog {
     val destinations = listOf(
-        // === KATEGORI 1: WISATA ALAM (15 Item) ===
+        // === KATEGORI 1: WISATA ALAM (15 Item - Full Photo Integration) ===
         Destination(
             id = "pantai_lhok_bubon",
             name = "Pantai Lhok Bubon",
@@ -16,7 +16,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1953,
             longitude = 96.0658,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_lhok_bubon
         ),
         Destination(
             id = "pantai_suak_ribee",
@@ -28,7 +28,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1524,
             longitude = 96.1152,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_suak_ribee
         ),
         Destination(
             id = "pantai_ujong_karang",
@@ -40,7 +40,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1350,
             longitude = 96.1210,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_ujong_karang
         ),
         Destination(
             id = "pantai_batu_putih",
@@ -52,7 +52,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1410,
             longitude = 96.1180,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_batu_putih
         ),
         Destination(
             id = "pantai_lanaga",
@@ -64,7 +64,7 @@ object DestinationCatalog {
             openingHours = "06:00 - 18:30 WIB",
             latitude = 4.1680,
             longitude = 96.1620,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_lanaga
         ),
         Destination(
             id = "pantai_kuala_bubon",
@@ -76,7 +76,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.2100,
             longitude = 96.0520,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_kuala_bubon
         ),
         Destination(
             id = "pantai_cemara_indah",
@@ -88,7 +88,7 @@ object DestinationCatalog {
             openingHours = "07:00 - 18:30 WIB",
             latitude = 4.1380,
             longitude = 96.1250,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_cemara_indah
         ),
         Destination(
             id = "pantai_pusong_sangkalan",
@@ -100,7 +100,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.3120,
             longitude = 95.9520,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_pusong_sangkalan
         ),
         Destination(
             id = "air_terjun_ceuraceu",
@@ -112,7 +112,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 17:00 WIB",
             latitude = 4.2850,
             longitude = 96.2410,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_air_terjun_ceuraceu
         ),
         Destination(
             id = "sungai_krueng_meureubo",
@@ -124,7 +124,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1820,
             longitude = 96.1850,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_sungai_krueng_meureubo
         ),
         Destination(
             id = "sungai_krueng_woyla",
@@ -136,7 +136,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.3850,
             longitude = 96.0820,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_sungai_krueng_woyla
         ),
         Destination(
             id = "rawa_gambut_tripa",
@@ -148,7 +148,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 17:00 WIB",
             latitude = 4.1250,
             longitude = 96.2100,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_rawa_gambut_tripa
         ),
         Destination(
             id = "pemandian_alue_peunyareng",
@@ -160,7 +160,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 18:00 WIB",
             latitude = 4.1750,
             longitude = 96.1920,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pemandian_alue_peunyareng
         ),
         Destination(
             id = "bukit_cot_seumeureung",
@@ -172,7 +172,7 @@ object DestinationCatalog {
             openingHours = "06:00 - 18:00 WIB",
             latitude = 4.2250,
             longitude = 96.0850,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_bukit_cot_seumeureung
         ),
         Destination(
             id = "pantai_padang_seurahet",
@@ -184,10 +184,10 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1310,
             longitude = 96.1310,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_pantai_padang_seurahet
         ),
 
-        // === KATEGORI 2: SITUS SEJARAH (15 Item) ===
+        // === KATEGORI 2: SITUS SEJARAH (15 Item - Full Photo Integration) ===
         Destination(
             id = "makam_teuku_umar",
             name = "Makam Pahlawan Nasional Teuku Umar",
@@ -198,7 +198,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 18:00 WIB",
             latitude = 4.2531,
             longitude = 96.2145,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_makam_teuku_umar
         ),
         Destination(
             id = "monumen_kupiah_meukeutop",
@@ -210,7 +210,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1480,
             longitude = 96.1120,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_monumen_kupiah_meukeutop
         ),
         Destination(
             id = "masjid_agung_baitul_makmur",
@@ -222,7 +222,7 @@ object DestinationCatalog {
             openingHours = "04:30 - 22:00 WIB",
             latitude = 4.1481,
             longitude = 96.1287,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_masjid_agung_baitul_makmur
         ),
         Destination(
             id = "monumen_tsunami_meulaboh",
@@ -234,7 +234,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 18:00 WIB",
             latitude = 4.1370,
             longitude = 96.1240,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_monumen_tsunami_meulaboh
         ),
         Destination(
             id = "kuburan_massal_tsunami",
@@ -246,7 +246,7 @@ object DestinationCatalog {
             openingHours = "07:00 - 18:00 WIB",
             latitude = 4.1390,
             longitude = 96.1230,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kuburan_massal_tsunami
         ),
         Destination(
             id = "kompleks_makam_pocut_baren",
@@ -258,7 +258,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 17:00 WIB",
             latitude = 4.4120,
             longitude = 96.1850,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kompleks_makam_pocut_baren
         ),
         Destination(
             id = "situs_benteng_kuta_padang",
@@ -270,7 +270,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 18:00 WIB",
             latitude = 4.1420,
             longitude = 96.1350,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_situs_benteng_kuta_padang
         ),
         Destination(
             id = "rumoh_aceh_museum",
@@ -282,7 +282,7 @@ object DestinationCatalog {
             openingHours = "08:30 - 16:30 WIB",
             latitude = 4.1490,
             longitude = 96.1310,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_rumoh_aceh_museum
         ),
         Destination(
             id = "makam_teungku_dirundeng",
@@ -294,7 +294,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 18:00 WIB",
             latitude = 4.1520,
             longitude = 96.1380,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_makam_teungku_dirundeng
         ),
         Destination(
             id = "situs_pelabuhan_lama",
@@ -306,7 +306,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1340,
             longitude = 96.1200,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_situs_pelabuhan_lama
         ),
         Destination(
             id = "masjid_tuha_peunaga",
@@ -318,7 +318,7 @@ object DestinationCatalog {
             openingHours = "05:00 - 21:00 WIB",
             latitude = 4.1650,
             longitude = 96.1580,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_masjid_tuha_peunaga
         ),
         Destination(
             id = "tambang_emas_kuno_sungai_mas",
@@ -330,7 +330,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 17:00 WIB",
             latitude = 4.4500,
             longitude = 96.1900,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_tambang_emas_kuno_sungai_mas
         ),
         Destination(
             id = "monumen_perjuangan_rakyat",
@@ -342,7 +342,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.1460,
             longitude = 96.1290,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_monumen_perjuangan_rakyat
         ),
         Destination(
             id = "kompleks_makam_raja_meulaboh",
@@ -354,7 +354,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 17:30 WIB",
             latitude = 4.1430,
             longitude = 96.1270,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kompleks_makam_raja_meulaboh
         ),
         Destination(
             id = "jembatan_gantung_woyla",
@@ -366,7 +366,7 @@ object DestinationCatalog {
             openingHours = "24 Jam",
             latitude = 4.3900,
             longitude = 96.0750,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_jembatan_gantung_woyla
         ),
 
         // === KATEGORI 3: KULINER KHAS (15 Item) ===
