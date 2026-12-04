@@ -369,7 +369,7 @@ object DestinationCatalog {
             imageResId = R.drawable.img_jembatan_gantung_woyla
         ),
 
-        // === KATEGORI 3: KULINER KHAS (15 Item) ===
+        // === KATEGORI 3: KULINER KHAS (15 Item - Full Photo Integration) ===
         Destination(
             id = "kopi_khop",
             name = "Kopi Khop (Kopi Terbalik)",
@@ -380,7 +380,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 00:00 WIB",
             latitude = 4.1524,
             longitude = 96.1152,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kopi_khop
         ),
         Destination(
             id = "mie_kepiting",
@@ -392,7 +392,7 @@ object DestinationCatalog {
             openingHours = "10:00 - 23:00 WIB",
             latitude = 4.1378,
             longitude = 96.1289,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_mie_kepiting
         ),
         Destination(
             id = "gulai_pliek_u",
@@ -404,7 +404,7 @@ object DestinationCatalog {
             openingHours = "09:00 - 21:00 WIB",
             latitude = 4.1450,
             longitude = 96.1300,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_gulai_pliek_u
         ),
         Destination(
             id = "keumamah_ikan_kayu",
@@ -416,7 +416,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 21:00 WIB",
             latitude = 4.1470,
             longitude = 96.1280,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_keumamah_ikan_kayu
         ),
         Destination(
             id = "sie_reuboh",
@@ -428,7 +428,7 @@ object DestinationCatalog {
             openingHours = "09:00 - 22:00 WIB",
             latitude = 4.1440,
             longitude = 96.1295,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_sie_reuboh
         ),
         Destination(
             id = "asam_keueng_ikan_karang",
@@ -440,7 +440,7 @@ object DestinationCatalog {
             openingHours = "10:00 - 21:30 WIB",
             latitude = 4.1400,
             longitude = 96.1220,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_asam_keueng_ikan_karang
         ),
         Destination(
             id = "kuah_beulangong",
@@ -452,7 +452,7 @@ object DestinationCatalog {
             openingHours = "10:00 - 22:00 WIB",
             latitude = 4.1465,
             longitude = 96.1320,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kuah_beulangong
         ),
         Destination(
             id = "gulai_eungkot_paya",
@@ -464,7 +464,7 @@ object DestinationCatalog {
             openingHours = "10:00 - 20:00 WIB",
             latitude = 4.1700,
             longitude = 96.1750,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_gulai_eungkot_paya
         ),
         Destination(
             id = "sate_gurita_matang",
@@ -476,7 +476,7 @@ object DestinationCatalog {
             openingHours = "16:00 - 23:30 WIB",
             latitude = 4.1485,
             longitude = 96.1290,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_sate_gurita_matang
         ),
         Destination(
             id = "martabak_aceh",
@@ -488,7 +488,7 @@ object DestinationCatalog {
             openingHours = "16:00 - 00:00 WIB",
             latitude = 4.1475,
             longitude = 96.1305,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_martabak_aceh
         ),
         Destination(
             id = "rujak_aceh_kweni",
@@ -500,7 +500,7 @@ object DestinationCatalog {
             openingHours = "10:00 - 18:00 WIB",
             latitude = 4.1460,
             longitude = 96.1275,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_rujak_aceh_kweni
         ),
         Destination(
             id = "timphan_aceh",
@@ -512,7 +512,7 @@ object DestinationCatalog {
             openingHours = "07:00 - 20:00 WIB",
             latitude = 4.1455,
             longitude = 96.1285,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_timphan_aceh
         ),
         Destination(
             id = "boh_rom_rom",
@@ -524,7 +524,7 @@ object DestinationCatalog {
             openingHours = "07:00 - 18:00 WIB",
             latitude = 4.1445,
             longitude = 96.1265,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_boh_rom_rom
         ),
         Destination(
             id = "kue_karah",
@@ -536,7 +536,7 @@ object DestinationCatalog {
             openingHours = "08:00 - 21:00 WIB",
             latitude = 4.1435,
             longitude = 96.1255,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kue_karah
         ),
         Destination(
             id = "kanji_rumbi",
@@ -548,7 +548,7 @@ object DestinationCatalog {
             openingHours = "16:00 - 20:00 WIB",
             latitude = 4.1480,
             longitude = 96.1285,
-            imageResId = R.drawable.ic_launcher_background
+            imageResId = R.drawable.img_kanji_rumbi
         )
     )
 }
